@@ -1,0 +1,14 @@
+target_id,source_version,locator,metric,published,comparison,route,execution,recomputed,reason,evidence,review_status,review_evidence
+T01,synthetic-paper-v1,p. 8 Table 2 A col. 1 row 1,Coefficient,-0.73,printed_precision,author_package,rerun,-0.7336,,Synthetic run A,,
+T01,synthetic-paper-v1,p. 8 Table 2 A col. 1 row 1,Coefficient,-0.73,printed_precision,equivalent_reimplementation,rerun,-0.7327,,Synthetic independent implementation,,
+T02,synthetic-paper-v1,p. 8 Table 2 A col. 1 row 2,Standard error,0.180,printed_precision,author_package,rerun,0.1808,,Synthetic run A,,
+T03,synthetic-paper-v1,p. 8 Table 2 A col. 2 row 1,Coefficient,-1.82,printed_precision,author_package,rerun,-1.78,,Synthetic run A,confirmed,Synthetic independent review checked outcome and specification
+T04,synthetic-paper-v1,p. 8 Table 2 A col. 2 row 3,Sample size,"45,678",exact,author_package,blocked,,declared_data_gate,Synthetic source README declares restricted data,,
+T04,synthetic-paper-v1,p. 8 Table 2 A col. 2 row 3,Sample size,"45,678",exact,local_reconstruction,rerun,41234,,Synthetic local substitute run,,
+T04,synthetic-paper-v1,p. 8 Table 2 A col. 2 row 3,Sample size,"45,678",exact,static_review,static_evidence,,,Synthetic author log and source table checked,,
+T05,synthetic-paper-v1,p. 8 Table 2 A col. 2 row 4,Baseline mean,30.4,printed_precision,author_package,blocked,,undeclared_data_gate,Synthetic script names absent input with no documentation,,
+T06,synthetic-paper-v1,p. 8 Table 2 A col. 2 row 5,Coefficient,0.335,printed_precision,author_package,not_attempted,,Outside pilot scope,,,
+T07,synthetic-paper-v1,p. 8 Table 2 A col. 3 row 1,p-value,<.001,printed_precision,author_package,rerun,0.00092,,Synthetic run A,,
+T08,synthetic-paper-v1,p. 8 Table 2 A col. 3 row 2,Percent,8.3%,printed_precision,equivalent_reimplementation,rerun,8.251%,,Synthetic independent implementation,,
+T09,synthetic-paper-v1,p. 8 Table 2 A col. 3 row 3,Coefficient,1.20e-2,printed_precision,equivalent_reimplementation,rerun,0.01202,,Synthetic independent implementation,,
+T10,synthetic-paper-v1,p. 8 Table 2 A col. 3 row 4,Sample size,8 302,exact,author_package,rerun,8302,,Synthetic run A,,

@@ -71,12 +71,24 @@ function formatEstimate(value) {
   return numericValue.toFixed(5);
 }
 
+function parsePValue(value) {
+  if (value === null || value === undefined || (typeof value === "string" && value.trim() === "")) {
+    return null;
+  }
+  const numericValue = Number(value);
+  return Number.isFinite(numericValue) ? numericValue : null;
+}
+
+function isSignificantPValue(value) {
+  const pValue = parsePValue(value);
+  return pValue !== null && pValue < 0.05;
+}
+
 function formatPValue(value) {
-  if (value === null || value === undefined || Number.isNaN(Number(value))) {
+  const numericValue = parsePValue(value);
+  if (numericValue === null) {
     return "NA";
   }
-
-  const numericValue = Number(value);
   if (numericValue < 0.001) {
     return "< .001";
   }
@@ -150,10 +162,10 @@ function sortPapers(papers, sortKey) {
 
   if (sortKey === "signal") {
     sorted.sort((a, b) => {
-      const aP = Number(a.headlineP);
-      const bP = Number(b.headlineP);
-      const aHas = Number.isFinite(aP);
-      const bHas = Number.isFinite(bP);
+      const aP = parsePValue(a.headlineP);
+      const bP = parsePValue(b.headlineP);
+      const aHas = aP !== null;
+      const bHas = bP !== null;
 
       if (aHas && bHas && aP !== bP) {
         return aP - bP;
@@ -183,7 +195,7 @@ function sortPapers(papers, sortKey) {
 }
 
 function buildPaperCard(paper) {
-  const significancePill = paper.headlineP !== null && Number(paper.headlineP) < 0.05
+  const significancePill = isSignificantPValue(paper.headlineP)
     ? createPill("Headline p < .05", "pill-significant")
     : createPill("Published PDF", "pill-muted");
 
@@ -346,7 +358,7 @@ function renderSampleSizeChart(allPapers) {
   chart.innerHTML = papers
     .map((paper) => {
       const width = `${Math.max(8, (Number(paper.rows || 0) / maxRows) * 100)}%`;
-      const signalClass = Number.isFinite(Number(paper.headlineP)) && Number(paper.headlineP) < 0.05 ? "is-signal" : "";
+      const signalClass = isSignificantPValue(paper.headlineP) ? "is-signal" : "";
       return `
         <div class="bar-item">
           <div class="bar-head">
@@ -381,7 +393,7 @@ function renderLeaderboard(data, query, sortKey) {
 
   tbody.innerHTML = sorted
     .map((paper, index) => {
-      const isSignal = Number.isFinite(Number(paper.headlineP)) && Number(paper.headlineP) < 0.05;
+      const isSignal = isSignificantPValue(paper.headlineP);
 
       return `
         <tr>

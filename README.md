@@ -42,14 +42,13 @@ The important boundary is what remains tacit: judgment about construct validity,
 ### Stage 1 - Claim Extraction
 
 The workflow begins with paper-first reading.
-Before estimating anything, it reconstructs the original article's theory, focal claims, sample, variable definitions, estimator, and identification logic.
+Before estimating anything, it reconstructs the original article's theory, focal claims, sample, variable definitions, estimator, and identification logic. Identify the most relevant published results and note their exact locations and units.
 The goal is not to paraphrase the abstract, but to recover the actual architecture of the published argument.
 
 ### Stage 2 - Data Assembly
 
 The workflow then identifies every major decision point: what data are required, which measures are directly observable, which need local analogues, and where the local evidence chain departs from the source design.
-Only processed datasets already present in the workspace are used.
-The workflow does not invent unavailable results and does not claim a byte-identical rerun when the underlying source archives are absent.
+Use executable author inputs when available. Record declared data restrictions and any unexpected missing inputs. For a reconstruction with local substitutes, document the source-to-local mapping and the implications for the estimand.
 
 ### Stage 3 - Specification and Estimation
 
@@ -59,7 +58,11 @@ This stage is where replication becomes operational rather than rhetorical: the 
 ### Stage 4 - Effect Size Comparison
 
 The replication is not reduced to a single coefficient check.
-Each paper compares the original article and the local rerun on methodology, dataset architecture, focal effects, substantive interpretation, and final conclusion.
+The comparison reports methodology, sample, focal effects, substantive interpretation, and conclusions side by side.
+Record each target's exact printed value and locator before looking at rerun output. Report which targets could be attempted, which matched at printed precision, and which remain unresolved.
+Use a fresh reviewer to challenge differences and run an independent check in the original software when available. For comparable baselines, follow with sensitivity checks, numerical improvements, and extensions that name any new assumptions.
+
+This audit sequence adapts the reproduction, sensitivity, improvement, and extension methods of Schwartz, Andrews, and Shapiro (2026, §§2.3–2.5). The public archive uses its own implementation. [Working paper](https://www.nber.org/papers/w35782) · [MetaEconomics release repository](https://github.com/MetaEconomics/AIDataEditorWorkflowPublic)
 This makes it possible to distinguish clean recovery, partial recovery, and meaningful divergence.
 
 ### Stage 5 - Human Reflection (The Critical Step)
@@ -121,21 +124,23 @@ Understanding what remains tacit is therefore not just a scientific issue; it is
 This archive treats AI-assisted replication as infrastructure.
 Instead of waiting for occasional hand-built replication projects, the workflow creates a lower-cost path for continuously checking published claims and documenting the boundary between robust transfer and fragile reconstruction.
 
+<!-- archive:start -->
 ## Current Archive
 
-- published papers: 30
+- published reports: 29
 - published batches: 6
-- analyzed rows across batches: 2,951,882
-- headline estimates with p < .05: 12
+- analyzed rows across published reports: 2,462,689
+- headline estimates with p < .05: 11
 - latest batch: April 10, 2026
 
 ## Latest Batch
 
-- [Moser, Ohmstedt, and Rhode (2018)](papers/2026-04-10/moser-ohmstedt-rhode-2018-patent-citations.pdf) - rows: 712,375, entities: 345, `Patent quality = 0.0963`; `p = < .001`
-- [Bhaskarabhatla and Hegde (2014)](papers/2026-04-10/bhaskarabhatla-hegde-2014-patenting-open-innovation.pdf) - rows: 3,265, entities: 210, `Post-1989 electronics shift in patenting = 0.2748`; `p = 0.18`
-- [Roach and Cohen (2013)](papers/2026-04-10/roach-cohen-2013-public-research-knowledge-flows.pdf) - rows: 2,511, entities: 178, `External public-research citations = 0.022`; `p = 0.59`
-- [Owen-Smith and Powell (2004)](papers/2026-04-10/owen-smith-powell-2004-knowledge-networks.pdf) - rows: 2,378, entities: 177, `Component size x open science = 0.0008`; `p = 0.18`
-- [Wu, Hitt, and Lou (2020)](papers/2026-04-10/wu-hitt-lou-2020-data-analytics-innovation.pdf) - rows: 23,901, entities: 184, `AI score x breadth of recombination = -0.0024`; `p = 0.74`
+- [Moser, Ohmstedt, and Rhode (2018)](papers/2026-04-10/moser-ohmstedt-rhode-2018-patent-citations.pdf) - rows: 712,375, entities: 345, `Patent quality = 0.0963`, `p = < .001`
+- [Bhaskarabhatla and Hegde (2014)](papers/2026-04-10/bhaskarabhatla-hegde-2014-patenting-open-innovation.pdf) - rows: 3,265, entities: 210, `Post-1989 electronics shift in patenting = 0.2748`, `p = 0.18`
+- [Roach and Cohen (2013)](papers/2026-04-10/roach-cohen-2013-public-research-knowledge-flows.pdf) - rows: 2,511, entities: 178, `External public-research citations = 0.022`, `p = 0.59`
+- [Owen-Smith and Powell (2004)](papers/2026-04-10/owen-smith-powell-2004-knowledge-networks.pdf) - rows: 2,378, entities: 177, `Component size x open science = 0.0008`, `p = 0.18`
+- [Wu, Hitt, and Lou (2020)](papers/2026-04-10/wu-hitt-lou-2020-data-analytics-innovation.pdf) - rows: 23,901, entities: 184, `AI score x breadth of recombination = -0.0024`, `p = 0.74`
+<!-- archive:end -->
 
 ## Repository Structure
 
@@ -145,13 +150,11 @@ Instead of waiting for occasional hand-built replication projects, the workflow 
 - `tools/update-site.ps1` rebuilds the website metadata and this README from the currently published batches.
 - `skills/write-replication-journal-github/SKILL.md` documents the manuscript and publishing standard.
 
-## What Each Replication Package Contains
+## Replication Evidence
 
-- a formal journal-style replication paper in PDF form
-- a paper-specific estimation dataset exported from the local workflow
-- coefficient and fit summaries used in the manuscript
-- a detailed comparison between the original paper and the local replication
-- explicit statements about the local data boundary and replication decisions
+Each public PDF describes the claim, the replication approach, the results, and the limits of the evidence. The research workspace keeps the estimation data, coefficients, fit statistics, target ledger, and review records. Releases may link to public replication materials where available. Aggregate headline p-values describe the archive. Agreement with a source paper is evaluated by the per-target comparisons.
+
+Use `docs/target-ledger.example.csv` as a synthetic example of the target ledger. Check a ledger with `python tools/check-targets.py path/to/ledger.csv`. Record an author-package rerun, an equivalent implementation, a local reconstruction, or a review of documents and logs for each target. Record data availability, numerical agreement, and independent review evidence. The [manuscript skill](skills/write-replication-journal-github/SKILL.md) describes the review sequence.
 
 ## Theoretical Foundations
 
@@ -185,10 +188,13 @@ Instead of waiting for occasional hand-built replication projects, the workflow 
 4. Write the comparison section explicitly: original methodology, local dataset architecture, focal effects, interpretation, and conclusion.
 5. Keep human reflection in the loop by recording what appears codified and what still looks tacit or judgment-heavy.
 
-## Local Refresh Tools
+## Release and Verification
 
-- `tools/publish-batch.ps1` copies compiled PDFs from the workspace into this repository and refreshes the public archive.
-- `tools/update-site.ps1` rebuilds `assets/data/library.json` and `README.md` from the currently published batches.
+Use Python 3.11 or later. Rebuild from a clean checkout with `python tools/archive.py` or `./tools/update-site.ps1` on Windows. The rebuild reads the committed catalog and PDFs and regenerates the archive sections of the README. A repeat rebuild with the same inputs produces the same files.
+
+Import a batch on Windows with `./tools/publish-batch.ps1 -Date YYYY-MM-DD -BatchRoot "path to the batch"`. Omit `-BatchRoot` for the existing research workspace layout. A batch with `calculated_batch_summary.csv` uses the listed slugs and requires a compiled `<slug>/paper/main.pdf` for each. Without a summary CSV, the import uses the available compiled PDFs. The destination is `papers/YYYY-MM-DD/<slug>.pdf`.
+
+Run `python tools/archive.py --check` before committing. This read-only check verifies PDF paths, hashes, and archive summaries. A pull request and pushes to `main` run the same verification and check the synthetic target ledger. Review the staged files before publishing; the public archive needs only the PDFs and public metadata.
 
 ## Citation
 
